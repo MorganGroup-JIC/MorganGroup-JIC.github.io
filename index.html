@@ -39,14 +39,20 @@
   nav a:hover { color: var(--text); background: var(--ctl); text-decoration: none; }
 
   /* Intro */
-  .hero { padding-top: 56px; padding-bottom: 40px; }
+  .hero { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 48px; align-items: start; }
   .hero h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 18px; font-weight: 600; letter-spacing: -.01em; }
   .hero h1 b { color: var(--accent); font-weight: 600; }
   .lede { font-size: 18px; margin: 0 0 14px; }
   .hero p { color: var(--muted); margin: 0 0 14px; max-width: 620px; }
-  .hero-video { margin: 26px 0 26px; }
-  .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 612; background: #000; border: 1px solid var(--line); border-radius: 10px; }
-  .hero-video figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .hero-video { margin: 4px 0 0; }
+  /* One video holds both panels (so they stay in sync); the mask rounds each panel and hides the gap. */
+  .hero-video video {
+    display: block; width: 100%; height: auto; aspect-ratio: 720 / 1264;
+    --panels: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 1264' preserveAspectRatio='none'%3E%3Crect width='720' height='620' rx='22'/%3E%3Crect y='644' width='720' height='620' rx='22'/%3E%3C/svg%3E");
+    -webkit-mask-image: var(--panels); mask-image: var(--panels);
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  }
+  .hero-video figcaption { color: var(--muted); font-size: 12px; margin-top: 10px; line-height: 1.45; }
   .hero p.leader { color: var(--text); margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
 
   /* Small uppercase section headings, as in SynaptoSnap's side panels */
@@ -89,8 +95,8 @@
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-top: 14px; padding-bottom: 14px; }
 
   @media (max-width: 680px) {
-    .hero { padding-top: 32px; }
-    .hero-video { margin: 18px 0; }
+    .hero { padding-top: 32px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .hero-video { width: min(260px, 72%); margin: 0 auto; }
     .sep, .org { display: none; }
   }
 </style>
@@ -116,17 +122,17 @@
     <div>
       <h1>Morgan <b>Group</b></h1>
       <p class="lede">We study the molecular mechanisms of meiotic recombination, using <i>Arabidopsis</i> and wheat as model organisms.</p>
-      <figure class="hero-video">
-        <video id="turntable" autoplay muted loop playsinline preload="auto" poster="media/turntable-poster.jpg" aria-label="A 3D-SIM image of a meiotic nucleus (left) and its traced chromosome axes (right), rotating">
-          <source src="media/turntable.webm" type="video/webm">
-          <source src="media/turntable.mp4" type="video/mp4">
-        </video>
-        <figcaption>3D-SIM of a meiotic nucleus (left) and its traced chromosome axes (right), rendered in <a href="https://morgangroup-jic.github.io/SynaptoSnap/">SynaptoSnap</a>.</figcaption>
-      </figure>
       <p>Meiosis is the cell division that makes sex cells. During it, recombination exchanges large stretches of DNA between chromosomes, generating the genetic diversity that drives evolution, fertility and selective breeding. After more than a century of study, how cells control where recombination events occur, and how many there are, is still not well understood.</p>
       <p>We combine state-of-the-art microscopy with complementary experimental approaches to learn how meiotic recombination is controlled and how climate change affects it, with the aim of informing innovation in plant and animal breeding.</p>
       <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
     </div>
+    <figure class="hero-video">
+      <video id="turntable" autoplay muted loop playsinline preload="auto" poster="media/turntable-stacked-poster.jpg" aria-label="A 3D-SIM image of a meiotic nucleus (top) and its traced chromosome axes (bottom), rotating together">
+        <source src="media/turntable-stacked.webm" type="video/webm">
+        <source src="media/turntable-stacked.mp4" type="video/mp4">
+      </video>
+      <figcaption>3D-SIM of a meiotic nucleus (top) and its traced chromosome axes (bottom), rendered in <a href="https://morgangroup-jic.github.io/SynaptoSnap/">SynaptoSnap</a>.</figcaption>
+    </figure>
   </div>
 
   <section id="tools">
