@@ -39,12 +39,14 @@
   nav a:hover { color: var(--text); background: var(--ctl); text-decoration: none; }
 
   /* Intro */
-  .hero { padding-top: 64px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 40px; align-items: center; }
+  .hero { padding-top: 56px; padding-bottom: 40px; }
   .hero h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 18px; font-weight: 600; letter-spacing: -.01em; }
   .hero h1 b { color: var(--accent); font-weight: 600; }
   .lede { font-size: 18px; margin: 0 0 14px; }
   .hero p { color: var(--muted); margin: 0 0 14px; max-width: 620px; }
-  .hero-art { width: 100%; height: auto; }
+  .hero-video { margin: 26px 0 26px; }
+  .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 612; background: #000; border: 1px solid var(--line); border-radius: 10px; }
+  .hero-video figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
   .hero p.leader { color: var(--text); margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
 
   /* Small uppercase section headings, as in SynaptoSnap's side panels */
@@ -87,8 +89,8 @@
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-top: 14px; padding-bottom: 14px; }
 
   @media (max-width: 680px) {
-    .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 0; }
-    .hero-art { display: none; }
+    .hero { padding-top: 32px; }
+    .hero-video { margin: 18px 0; }
     .sep, .org { display: none; }
   }
 </style>
@@ -114,19 +116,17 @@
     <div>
       <h1>Morgan <b>Group</b></h1>
       <p class="lede">We study the molecular mechanisms of meiotic recombination, using <i>Arabidopsis</i> and wheat as model organisms.</p>
+      <figure class="hero-video">
+        <video id="turntable" autoplay muted loop playsinline preload="auto" poster="media/turntable-poster.jpg" aria-label="A 3D-SIM image of a meiotic nucleus (left) and its traced chromosome axes (right), rotating">
+          <source src="media/turntable.webm" type="video/webm">
+          <source src="media/turntable.mp4" type="video/mp4">
+        </video>
+        <figcaption>3D-SIM of a meiotic nucleus (left) and its traced chromosome axes (right), rendered in <a href="https://morgangroup-jic.github.io/SynaptoSnap/">SynaptoSnap</a>.</figcaption>
+      </figure>
       <p>Meiosis is the cell division that makes sex cells. During it, recombination exchanges large stretches of DNA between chromosomes, generating the genetic diversity that drives evolution, fertility and selective breeding. After more than a century of study, how cells control where recombination events occur, and how many there are, is still not well understood.</p>
       <p>We combine state-of-the-art microscopy with complementary experimental approaches to learn how meiotic recombination is controlled and how climate change affects it, with the aim of informing innovation in plant and animal breeding.</p>
       <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
     </div>
-    <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
-      <!-- A pair of homologous chromosomes held together along a synaptonemal complex, with crossover foci -->
-      <path d="M86 186 C70 130 130 70 114 14" fill="none" stroke="#5ec8a8" stroke-opacity=".12" stroke-width="56" stroke-linecap="round"/>
-      <path d="M86 186 C70 130 130 70 114 14" fill="none" stroke="#e9f3f7" stroke-width="18" stroke-dasharray="4 10" opacity=".9"/>
-      <path d="M74 186 C58 130 118 70 102 14" fill="none" stroke="#5ec8a8" stroke-width="8" stroke-linecap="round"/>
-      <path d="M98 186 C82 130 142 70 126 14" fill="none" stroke="#e0609f" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="80" cy="150" r="9" fill="#e8b04a"/>
-      <circle cx="117" cy="58" r="9" fill="#e8b04a"/>
-    </svg>
   </div>
 
   <section id="tools">
@@ -221,6 +221,12 @@
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Respect "reduce motion": show the still frame with controls instead of auto-playing.
+  const tt = document.getElementById("turntable");
+  if (tt && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    tt.removeAttribute("autoplay"); tt.pause(); tt.controls = true;
+  }
 </script>
 </body>
 </html>
