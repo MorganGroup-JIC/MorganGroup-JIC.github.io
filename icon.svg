@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Morgan Group</title>
+  <!-- Same frame and palette as the SynaptoSnap icon: a paired chromosome with a crossover. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252b35"/>
+      <stop offset="1" stop-color="#101216"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)"/>
+  <rect x="9" y="9" width="238" height="238" rx="53" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>
+  <path d="M84 210 C60 150 196 106 172 46" fill="none" stroke="#5ec8a8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M172 210 C196 150 60 106 84 46" fill="none" stroke="#e0609f" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="17" fill="#e8b04a"/>
+</svg>
