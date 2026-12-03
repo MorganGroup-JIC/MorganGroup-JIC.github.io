@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgan Group · John Innes Centre</title>
+<meta name="description" content="The Morgan Group at the John Innes Centre: research, software and tools.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b4f'/%3E%3Cpath d='M9 23c4-10 10-4 14-14M9 9c4 10 10 4 14 14' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f7f8f6;
+    --surface: #ffffff;
+    --text: #1c2420;
+    --muted: #5b6660;
+    --border: #dfe4e0;
+    --accent: #2f6b4f;
+    --accent-soft: #e5efe9;
+    --shadow: 0 1px 2px rgba(20, 30, 25, .05), 0 4px 16px rgba(20, 30, 25, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121614;
+      --surface: #1a201d;
+      --text: #e6ebe8;
+      --muted: #9aa59f;
+      --border: #2b3430;
+      --accent: #7cc4a0;
+      --accent-soft: #1f2e27;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.site { border-bottom: 1px solid var(--border); background: var(--surface); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text); text-decoration: none; }
+  .brand svg { flex: none; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding-top: 72px; padding-bottom: 48px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0 0 20px; letter-spacing: -.02em; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
+
+  section { padding: 32px 0 48px; }
+  h2 { font-size: 22px; margin: 0 0 6px; }
+  .section-note { color: var(--muted); margin: 0 0 24px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: 15px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .tags li { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--border); color: var(--text); background: var(--surface);
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; padding: 24px 0 40px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; }
+    .hero { padding-top: 48px; padding-bottom: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" style="color:var(--accent)"/><path d="M9 23c4-10 10-4 14-14M9 9c4 10 10 4 14 14" stroke="var(--surface)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      Morgan Group
+    </a>
+    <nav>
+      <a href="#tools">Tools</a>
+      <a href="https://github.com/MorganGroup-JIC">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">John Innes Centre</p>
+    <h1>Morgan Group</h1>
+    <p class="lede">
+      We study meiosis in plants. This page collects the open-source software and tools built in the group.
+    </p>
+  </div>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>Tools</h2>
+      <p class="section-note">Web apps and software from the lab. Each runs in your browser.</p>
+      <div class="grid" id="tool-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Morgan Group, John Innes Centre</span>
+    <a href="https://github.com/MorganGroup-JIC">github.com/MorganGroup-JIC</a>
+  </div>
+</footer>
+
+<script>
+  // ── Add new tools here ────────────────────────────────────────────────
+  // Each entry becomes a card. `site` is the tool's GitHub Pages URL,
+  // `repo` its GitHub repository. Both are optional.
+  const TOOLS = [
+    {
+      name: "SynaptoSnap",
+      description: "Visualise and annotate synaptonemal complexes of Arabidopsis male meiocytes at pachytene in 3D-SIM .czi files. Runs offline in Edge or Chrome; files are never uploaded.",
+      tags: ["3D-SIM", "Microscopy", "Meiosis"],
+      site: "https://morgangroup-jic.github.io/SynaptoSnap/",
+      repo: "https://github.com/MorganGroup-JIC/SynaptoSnap",
+    },
+  ];
+  // ──────────────────────────────────────────────────────────────────────
+
+  const el = (tag, props = {}, ...kids) => {
+    const n = Object.assign(document.createElement(tag), props);
+    n.append(...kids);
+    return n;
+  };
+
+  const grid = document.getElementById("tool-grid");
+  for (const t of TOOLS) {
+    const links = el("div", { className: "links" });
+    if (t.site) links.append(el("a", { className: "btn primary", href: t.site }, "Open app →"));
+    if (t.repo) links.append(el("a", { className: "btn", href: t.repo }, "Source on GitHub"));
+    const tags = el("ul", { className: "tags" }, ...(t.tags || []).map(x => el("li", {}, x)));
+    grid.append(el("article", { className: "card" },
+      el("h3", {}, t.name),
+      ...(t.tags?.length ? [tags] : []),
+      el("p", {}, t.description),
+      links,
+    ));
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
