@@ -78,6 +78,8 @@
   ol.pubs { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
   ol.pubs li { background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
   .pub-title { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+  a.pub-title:hover { color: var(--accent); text-decoration: none; }
+  a.pub-title::after { content: " ↗"; color: var(--muted); font-weight: 400; }
   .pub-meta { color: var(--muted); font-size: 13px; }
   .pub-meta i { color: var(--text); font-style: italic; }
 
@@ -139,15 +141,15 @@
       <h2>Selected publications</h2>
       <ol class="pubs">
         <li>
-          <span class="pub-title">HEI10 coarsening, chromatin and sequence polymorphism shape the plant meiotic recombination landscape</span>
+          <a class="pub-title" href="https://doi.org/10.1016/j.pbi.2024.102570">HEI10 coarsening, chromatin and sequence polymorphism shape the plant meiotic recombination landscape</a>
           <span class="pub-meta">Morgan C, Howard M, Henderson IR · <i>Current Opinion in Plant Biology</i> · 2024</span>
         </li>
         <li>
-          <span class="pub-title">Coarsening dynamics can explain meiotic crossover patterning in both the presence and absence of the synaptonemal complex</span>
+          <a class="pub-title" href="https://doi.org/10.7554/eLife.79408">Coarsening dynamics can explain meiotic crossover patterning in both the presence and absence of the synaptonemal complex</a>
           <span class="pub-meta">Fozard JA, Morgan C, Howard M · <i>eLife</i> · 2023</span>
         </li>
         <li>
-          <span class="pub-title">Diffusion-mediated HEI10 coarsening can explain meiotic crossover positioning in <i>Arabidopsis</i></span>
+          <a class="pub-title" href="https://doi.org/10.1038/s41467-021-24827-w">Diffusion-mediated HEI10 coarsening can explain meiotic crossover positioning in <i>Arabidopsis</i></a>
           <span class="pub-meta">Morgan C, Fozard J, Hartley M, Henderson I, Bomblies K, Howard M · <i>Nature Communications</i> · 2021</span>
         </li>
       </ol>
