@@ -1,15 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <title>Morgan Group</title>
-  <!-- Same frame and palette as the SynaptoSnap icon: a paired chromosome with a crossover. -->
+  <!-- Paired homologous chromosomes with a crossover, in the JIC logo blues (navy #003976, mid #6E80AD, light #B9C0D9) -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#252b35"/>
-      <stop offset="1" stop-color="#101216"/>
+      <stop offset="0" stop-color="#0b4a8c"/>
+      <stop offset="1" stop-color="#002a5a"/>
     </linearGradient>
   </defs>
   <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)"/>
-  <rect x="9" y="9" width="238" height="238" rx="53" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>
-  <path d="M84 210 C60 150 196 106 172 46" fill="none" stroke="#5ec8a8" stroke-width="16" stroke-linecap="round"/>
-  <path d="M172 210 C196 150 60 106 84 46" fill="none" stroke="#e0609f" stroke-width="16" stroke-linecap="round"/>
+  <rect x="9" y="9" width="238" height="238" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M84 210 C60 150 196 106 172 46" fill="none" stroke="#b9c0d9" stroke-width="16" stroke-linecap="round"/>
+  <path d="M172 210 C196 150 60 106 84 46" fill="none" stroke="#6e80ad" stroke-width="16" stroke-linecap="round"/>
   <circle cx="128" cy="128" r="17" fill="#e8b04a"/>
 </svg>

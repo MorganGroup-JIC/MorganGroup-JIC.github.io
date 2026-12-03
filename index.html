@@ -15,7 +15,7 @@
      Merriweather Bold / Heavy Italic for headlines, Lato Light / Regular for body text (fonts/). */
   :root {
     --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
-    --muted: #8d95a3; --accent: #5ec8a8; --accent-ink: #06231b; --pink: #e0609f;
+    --muted: #8d95a3; --accent: #b9c0d9; --accent-ink: #003976; --accent-2: #6e80ad; --navy: #003976; /* JIC logo blues */
     --ctl: #22262e; --ctl-hover: #282d37;
     --head: "Merriweather", Georgia, "Times New Roman", serif;
     --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -29,6 +29,9 @@
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  /* Links in running text: underlined in JIC mid blue so they stand out from the light text */
+  .hero p a, .hero figcaption a, footer a { text-decoration: underline; text-decoration-color: rgba(110, 128, 173, .8); text-underline-offset: 3px; }
+  .hero p a:hover, .hero figcaption a:hover, footer a:hover { color: #fff; text-decoration-color: var(--accent); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
   /* Top bar, as in SynaptoSnap */
@@ -70,7 +73,7 @@
   }
 
   .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
-  .tag.accent { color: var(--accent); border-color: rgba(94, 200, 168, .35); }
+  .tag.accent { color: var(--accent); border-color: rgba(110, 128, 173, .6); }
 
   /* Tool cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
@@ -128,9 +131,9 @@
   <div class="wrap hero">
     <div>
       <h1>Morgan <b>Group</b></h1>
-      <p class="lede">We study the molecular mechanisms of meiotic recombination, using <i>Arabidopsis</i> and wheat as model organisms.</p>
-      <p>Meiosis is the cell division that makes sex cells. During it, recombination exchanges large stretches of DNA between chromosomes, generating the genetic diversity that drives evolution, fertility and selective breeding. After more than a century of study, how cells control where recombination events occur, and how many there are, is still not well understood.</p>
-      <p>We combine state-of-the-art microscopy with complementary experimental approaches to learn how meiotic recombination is controlled and how climate change affects it, with the aim of informing innovation in plant and animal breeding.</p>
+      <p class="lede">The Morgan group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
+      <p>Meiosis is a special type of cell division that produces sex cells (sperm and eggs in humans, pollen and eggs in plants). During meiosis, chromosomes are reshuffled by the exchange of large segments of DNA. This DNA exchange, known as recombination, generates genetic diversity in offspring and is essential for evolution, fertility and selective breeding. Despite being studied for over a century, the molecular mechanisms that determine where, and how many, DNA recombination events occur during meiosis remain somewhat mysterious.</p>
+      <p>By employing state-of-the-art microscopy and other complementary experimental approaches, Chris aims to comprehensively understand how meiotic recombination is controlled and how it is affected by climate change. Generating mechanistic insights into this highly conserved aspect of eukaryotic genetics could drive future innovation in plant and animal breeding.</p>
       <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
     </div>
     <figure class="hero-video">
