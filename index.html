@@ -36,11 +36,9 @@
 
   /* Top bar, as in SynaptoSnap */
   header#top { background: var(--panel); border-bottom: 1px solid var(--line); }
-  header#top .wrap { display: flex; align-items: center; gap: 8px; height: 46px; }
-  .brand { font-family: var(--head); font-weight: 700; font-size: 15px; letter-spacing: .01em; white-space: nowrap; color: var(--text); display: flex; align-items: center; }
-  .brand:hover { text-decoration: none; }
-  .brand b { color: var(--accent); font-weight: 900; font-style: italic; }
-  .brand-icon { width: 24px; height: 24px; margin-right: 8px; }
+  header#top .wrap { display: flex; align-items: center; gap: 8px; height: 52px; }
+  .brand { display: flex; align-items: center; }
+  .brand img { display: block; height: 32px; width: auto; }
   .sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
   .org { color: var(--muted); font-size: 13px; white-space: nowrap; }
   .spacer { flex: 1; }
@@ -50,8 +48,8 @@
 
   /* Intro */
   .hero { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 48px; align-items: start; }
-  .hero h1 { font-family: var(--head); font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 18px; font-weight: 700; letter-spacing: -.01em; }
-  .hero h1 b { color: var(--accent); font-weight: 900; font-style: italic; }
+  .hero h1 { margin: 0 0 26px; line-height: 0; }
+  .hero h1 img { display: block; width: min(360px, 78%); height: auto; }
   .lede { font-size: 19.5px; font-weight: 300; line-height: 1.5; margin: 0 0 16px; }
   .hero p { color: var(--muted); margin: 0 0 14px; max-width: 620px; }
   .hero-video { margin: 4px 0 0; }
@@ -115,7 +113,7 @@
 
 <header id="top">
   <div class="wrap">
-    <a class="brand" href="./"><img class="brand-icon" src="icon.svg" alt="">Morgan<b>Group</b></a>
+    <a class="brand" href="./" aria-label="Morgan Group home"><img src="logo/morgan-group-logo-dark.svg" alt="Morgan Group"></a>
     <span class="sep"></span>
     <span class="org">John Innes Centre</span>
     <span class="spacer"></span>
@@ -130,7 +128,7 @@
 <main>
   <div class="wrap hero">
     <div>
-      <h1>Morgan <b>Group</b></h1>
+      <h1><img src="logo/morgan-group-logo-dark.svg" alt="Morgan Group" width="360" height="160"></h1>
       <p class="lede">The Morgan group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
       <p>Meiosis is a special type of cell division that produces sex cells (sperm and eggs in humans, pollen and eggs in plants). During meiosis, chromosomes are reshuffled by the exchange of large segments of DNA. This DNA exchange, known as recombination, generates genetic diversity in offspring and is essential for evolution, fertility and selective breeding. Despite being studied for over a century, the molecular mechanisms that determine where, and how many, DNA recombination events occur during meiosis remain somewhat mysterious.</p>
       <p>By employing state-of-the-art microscopy and other complementary experimental approaches, Chris aims to comprehensively understand how meiotic recombination is controlled and how it is affected by climate change. Generating mechanistic insights into this highly conserved aspect of eukaryotic genetics could drive future innovation in plant and animal breeding.</p>
