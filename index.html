@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morgan Group · John Innes Centre</title>
 <meta name="description" content="The Morgan Group at the John Innes Centre studies how meiotic recombination is controlled in plants, and builds open-source tools for meiosis research.">
-<meta name="theme-color" content="#101216">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preload" href="fonts/merriweather-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,21 +35,29 @@
   .hero p a:hover, .hero figcaption a:hover, footer a:hover { color: #fff; text-decoration-color: var(--accent); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-  /* Top bar, as in SynaptoSnap */
-  header#top { background: var(--panel); border-bottom: 1px solid var(--line); }
-  header#top .wrap { display: flex; align-items: center; gap: 8px; height: 46px; }
-  .org { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
-  .org:hover { color: var(--text); text-decoration: none; }
+  /* White top bar and masthead: the logo keeps its own colours (navy #003975, blue #6F80AE, grey-blue #697A9D) on white */
+  header#top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e3e6ec; color-scheme: light; transition: box-shadow .2s; }
+  header#top.show-logo { box-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+  header#top .wrap { display: flex; align-items: center; gap: 8px; height: 52px; }
+  /* Small logo: hidden while the big one is on screen, then slides in */
+  .brand { display: flex; align-items: center; width: 0; opacity: 0; overflow: hidden; margin-right: 0; transition: width .25s, opacity .25s, margin-right .25s; }
+  .brand img { display: block; height: 34px; width: auto; flex: none; }
+  header#top.show-logo .brand { width: 77px; opacity: 1; margin-right: 10px; }
+  .org { color: #4d555b; font-size: 13.5px; white-space: nowrap; }
+  .org:hover { color: #003975; text-decoration: none; }
   .spacer { flex: 1; }
-  nav { display: flex; gap: 4px; }
-  nav a { color: var(--muted); font-size: 13.5px; font-weight: 400; padding: 4px 8px; border-radius: 6px; }
-  nav a:hover { color: var(--text); background: var(--ctl); text-decoration: none; }
+  nav { display: flex; gap: 2px; }
+  nav a { color: #003975; font-size: 14px; font-weight: 400; padding: 5px 9px; border-radius: 6px; }
+  nav a:hover { background: #eef1f6; text-decoration: none; }
+  .masthead { background: #fff; color-scheme: light; }
+  .masthead .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center; padding-top: 30px; padding-bottom: 40px; }
+  .masthead h1 { margin: 0; line-height: 0; }
+  .masthead h1 img { display: block; width: 330px; height: auto; }
+  .masthead .lede { color: #4d555b; font-size: 21px; font-weight: 300; line-height: 1.5; margin: 0; max-width: 520px; }
+  section, .hero { scroll-margin-top: 64px; }
 
   /* Intro */
-  .hero { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 48px; align-items: start; }
-  .hero h1 { margin: 0 0 26px; line-height: 0; }
-  .hero h1 img { display: block; width: min(360px, 78%); height: auto; }
-  .lede { font-size: 19.5px; font-weight: 300; line-height: 1.5; margin: 0 0 16px; }
+  .hero { padding-top: 44px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 48px; align-items: start; }
   .hero p { color: var(--muted); margin: 0 0 14px; max-width: 620px; }
   .hero-video { margin: 4px 0 0; }
   /* One video holds both panels (so they stay in sync); the mask rounds each panel and hides the gap. */
@@ -102,7 +110,14 @@
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-top: 14px; padding-bottom: 14px; }
 
   @media (max-width: 680px) {
-    .hero { padding-top: 32px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .hero { padding-top: 28px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .masthead .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 22px; padding-bottom: 28px; }
+    .masthead h1 img { width: min(260px, 70vw); }
+    .masthead .lede { font-size: 18.5px; }
+    nav a { padding: 5px 6px; }
+  }
+  @media (max-width: 480px) {
+    header#top.show-logo .org { display: none; } /* make room for the small logo */
     .hero-video { width: min(260px, 72%); margin: 0 auto; }
     .org { font-size: 13px; }
   }
@@ -112,6 +127,7 @@
 
 <header id="top">
   <div class="wrap">
+    <a class="brand" href="#" aria-label="Morgan Group: back to top" tabindex="-1"><img src="logo/morgan-group-logo.svg" alt="Morgan Group" width="77" height="34"></a>
     <a class="org" href="https://www.jic.ac.uk/">John Innes Centre</a>
     <span class="spacer"></span>
     <nav>
@@ -123,10 +139,14 @@
 </header>
 
 <main>
+  <div class="masthead">
+    <div class="wrap">
+      <h1><img id="bigLogo" src="logo/morgan-group-logo.svg" alt="Morgan Group" width="330" height="147"></h1>
+      <p class="lede">The Morgan group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
+    </div>
+  </div>
   <div class="wrap hero">
     <div>
-      <h1><img src="logo/morgan-group-logo-dark.svg" alt="Morgan Group" width="360" height="160"></h1>
-      <p class="lede">The Morgan group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
       <p>Meiosis is a special type of cell division that produces sex cells (sperm and eggs in humans, pollen and eggs in plants). During meiosis, chromosomes are reshuffled by the exchange of large segments of DNA. This DNA exchange, known as recombination, generates genetic diversity in offspring and is essential for evolution, fertility and selective breeding. Despite being studied for over a century, the molecular mechanisms that determine where, and how many, DNA recombination events occur during meiosis remain somewhat mysterious.</p>
       <p>By employing state-of-the-art microscopy and other complementary experimental approaches, Chris aims to comprehensively understand how meiotic recombination is controlled and how it is affected by climate change. Generating mechanistic insights into this highly conserved aspect of eukaryotic genetics could drive future innovation in plant and animal breeding.</p>
       <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
@@ -232,6 +252,13 @@
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Show the small logo in the header once the big one has scrolled out of view.
+  const bigLogo = document.getElementById("bigLogo"), topBar = document.getElementById("top");
+  if (bigLogo && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => topBar.classList.toggle("show-logo", !e.isIntersecting),
+      { rootMargin: "-52px 0px 0px 0px" }).observe(bigLogo);
+  }
 
   // Respect "reduce motion": show the still frame with controls instead of auto-playing.
   const tt = document.getElementById("turntable");
