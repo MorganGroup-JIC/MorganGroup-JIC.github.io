@@ -58,7 +58,9 @@
   section, .hero { scroll-margin-top: 64px; }
 
   /* Intro */
-  .hero { padding-top: 44px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 246px; gap: 48px; align-items: start; } /* video column sized so its bottom lines up with the bio */
+  .hero { padding-top: 44px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 246px; gap: 48px; align-items: stretch; }
+  /* Text column fills the row; the bio takes the space left under the paragraphs, centred in it */
+  .hero > div { display: flex; flex-direction: column; }
   .hero p { color: var(--muted); margin: 0 0 14px; max-width: 620px; }
   .hero-video { margin: 4px 0 0; }
   /* One video holds both panels (so they stay in sync); the mask rounds each panel and hides the gap. */
@@ -69,9 +71,9 @@
     -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   }
   .hero-video figcaption { color: var(--muted); font-size: 12px; margin-top: 10px; line-height: 1.45; }
-  .pi { display: flex; align-items: center; gap: 18px; margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+  .pi { flex: 1; display: flex; align-items: center; gap: 22px; margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
   .pi-photo { flex: none; display: block; border-radius: 50%; }
-  .pi-photo img { display: block; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+  .pi-photo img { display: block; width: 124px; height: 124px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
   .hero .pi p.leader { color: var(--text); margin: 0; font-size: 14.5px; }
 
   /* Small uppercase section headings, as in SynaptoSnap's side panels */
@@ -155,7 +157,7 @@
       <p>Meiosis is a special type of cell division that produces sex cells (sperm and eggs in humans, pollen and eggs in plants). During meiosis, chromosomes are reshuffled by the exchange of large segments of DNA. This DNA exchange, known as recombination, generates genetic diversity in offspring and is essential for evolution, fertility and selective breeding. Despite being studied for over a century, the molecular mechanisms that determine where, and how many, DNA recombination events occur during meiosis remain somewhat mysterious.</p>
       <p>By employing state-of-the-art microscopy and other complementary experimental approaches, Chris aims to comprehensively understand how meiotic recombination is controlled and how it is affected by climate change. Generating mechanistic insights into this highly conserved aspect of eukaryotic genetics could drive future innovation in plant and animal breeding.</p>
       <div class="pi">
-        <a class="pi-photo" href="https://www.jic.ac.uk/people/chris-morgan/" aria-hidden="true" tabindex="-1"><img src="media/chris-morgan.jpg" alt="" width="92" height="92"></a>
+        <a class="pi-photo" href="https://www.jic.ac.uk/people/chris-morgan/" aria-hidden="true" tabindex="-1"><img src="media/chris-morgan.jpg" alt="" width="124" height="124"></a>
         <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
       </div>
     </div>
