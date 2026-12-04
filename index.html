@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morgan Group · John Innes Centre</title>
 <meta name="description" content="The Morgan Group at the John Innes Centre studies how meiotic recombination is controlled in plants, and builds open-source tools for meiosis research.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#181b21">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preload" href="fonts/merriweather-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +15,8 @@
      Merriweather Bold / Heavy Italic for headlines, Lato Light / Regular for body text (fonts/). */
   :root {
     --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
-    --muted: #8d95a3; --accent: #77c3b9; --accent-ink: #101216; --accent-2: #6982a7; /* JIC palette: Pantone 563 teal, 5415 slate */
-    --gold: #debb1d; --coral: #ec585b; --sage: #70a585; --grey: #4d555b; /* Pantone 117, 710, 556, 432 */
+    --muted: #8d95a3; --accent: #6982a7; --accent-ink: #ffffff; /* JIC palette: Pantone 5415 steel blue */
+    --gold: #debb1d; --coral: #ec585b; --sage: #70a585; --teal: #77c3b9; --grey: #4d555b; /* Pantone 117, 710, 556, 563, 432 */
     --ctl: #22262e; --ctl-hover: #282d37;
     --head: "Merriweather", Georgia, "Times New Roman", serif;
     --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -30,30 +30,30 @@
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  /* Links in running text: underlined in JIC mid blue so they stand out from the light text */
-  .hero p a, .hero figcaption a, footer a { text-decoration: underline; text-decoration-color: rgba(105, 130, 167, .9); text-underline-offset: 3px; }
-  .hero p a:hover, .hero figcaption a:hover, footer a:hover { color: #fff; text-decoration-color: var(--accent); }
+  /* Links in running text: light text underlined in steel blue */
+  .hero p a, .hero figcaption a, footer a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .hero p a:hover, .hero figcaption a:hover, footer a:hover { color: #fff; text-decoration-color: #fff; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-  /* White top bar and masthead: the logo keeps its own colours (navy #003975, blue #6F80AE, grey-blue #697A9D) on white */
-  header#top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e3e6ec; color-scheme: light; transition: box-shadow .2s; }
-  header#top.show-logo { box-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+  /* Top bar: stays at the top; the small Morgan Group logo slides in once the big one has scrolled away */
+  header#top { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--line); transition: box-shadow .2s; }
+  header#top.show-logo { box-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
   header#top .wrap { display: flex; align-items: center; gap: 8px; height: 52px; }
-  /* Small logo: hidden while the big one is on screen, then slides in */
-  .brand { display: flex; align-items: center; width: 0; opacity: 0; overflow: hidden; margin-right: 0; transition: width .25s, opacity .25s, margin-right .25s; }
+  .brand { display: flex; align-items: center; width: 0; opacity: 0; overflow: hidden; transition: width .25s, opacity .25s; }
   .brand img { display: block; height: 34px; width: auto; flex: none; }
-  header#top.show-logo .brand { width: 77px; opacity: 1; margin-right: 10px; }
-  .org { color: #4d555b; font-size: 13.5px; white-space: nowrap; }
-  .org:hover { color: #003975; text-decoration: none; }
+  header#top.show-logo .brand { width: 77px; opacity: 1; }
   .spacer { flex: 1; }
   nav { display: flex; gap: 2px; }
-  nav a { color: #003975; font-size: 14px; font-weight: 400; padding: 5px 9px; border-radius: 6px; }
-  nav a:hover { background: #eef1f6; text-decoration: none; }
-  .masthead { background: #fff; color-scheme: light; }
-  .masthead .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center; padding-top: 30px; padding-bottom: 40px; }
+  nav a { color: var(--muted); font-size: 14px; font-weight: 400; padding: 5px 9px; border-radius: 6px; }
+  nav a:hover { color: var(--text); background: var(--ctl); text-decoration: none; }
+  .jic { display: flex; align-items: center; margin-left: 14px; padding-left: 16px; border-left: 1px solid var(--line); opacity: .92; }
+  .jic:hover { opacity: 1; }
+  .jic img { display: block; height: 34px; width: auto; }
+  /* Masthead: the big logo, all white, with the opening sentence */
+  .masthead .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center; padding-top: 44px; padding-bottom: 8px; }
   .masthead h1 { margin: 0; line-height: 0; }
   .masthead h1 img { display: block; width: 330px; height: auto; }
-  .masthead .lede { color: #4d555b; font-size: 21px; font-weight: 300; line-height: 1.5; margin: 0; max-width: 520px; }
+  .masthead .lede { color: var(--text); font-size: 21px; font-weight: 300; line-height: 1.5; margin: 0; max-width: 520px; }
   section, .hero { scroll-margin-top: 64px; }
 
   /* Intro */
@@ -78,7 +78,7 @@
   }
 
   .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
-  .tag.accent { color: var(--accent); border-color: rgba(119, 195, 185, .45); }
+  .tag.accent { color: var(--accent); border-color: rgba(105, 130, 167, .6); }
 
   /* Tool cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
@@ -117,9 +117,10 @@
     nav a { padding: 5px 6px; }
   }
   @media (max-width: 480px) {
-    header#top.show-logo .org { display: none; } /* make room for the small logo */
+    .jic { margin-left: 6px; padding-left: 10px; }
+    .jic img { height: 24px; }
+    header#top.show-logo nav a[href*="github.com"] { display: none; } /* make room for the small logo */
     .hero-video { width: min(260px, 72%); margin: 0 auto; }
-    .org { font-size: 13px; }
   }
 </style>
 </head>
@@ -127,21 +128,21 @@
 
 <header id="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Morgan Group: back to top" tabindex="-1"><img src="logo/morgan-group-logo.svg" alt="Morgan Group" width="77" height="34"></a>
-    <a class="org" href="https://www.jic.ac.uk/">John Innes Centre</a>
+    <a class="brand" href="#" aria-label="Morgan Group: back to top" tabindex="-1"><img src="logo/morgan-group-logo-white.svg" alt="Morgan Group" width="77" height="34"></a>
     <span class="spacer"></span>
     <nav>
       <a href="#tools">Tools</a>
       <a href="#publications">Publications</a>
       <a href="https://github.com/MorganGroup-JIC">GitHub</a>
     </nav>
+    <a class="jic" href="https://www.jic.ac.uk/" aria-label="John Innes Centre website"><img src="logo/jic-logo-white.svg" alt="John Innes Centre" width="67" height="30"></a>
   </div>
 </header>
 
 <main>
   <div class="masthead">
     <div class="wrap">
-      <h1><img id="bigLogo" src="logo/morgan-group-logo.svg" alt="Morgan Group" width="330" height="147"></h1>
+      <h1><img id="bigLogo" src="logo/morgan-group-logo-white.svg" alt="Morgan Group" width="330" height="147"></h1>
       <p class="lede">The Morgan group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
     </div>
   </div>
