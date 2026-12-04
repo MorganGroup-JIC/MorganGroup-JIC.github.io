@@ -46,7 +46,8 @@
   nav { display: flex; gap: 2px; }
   nav a { color: var(--muted); font-size: 14px; font-weight: 400; padding: 5px 9px; border-radius: 6px; }
   nav a:hover { color: var(--text); background: var(--ctl); text-decoration: none; }
-  .jic { display: flex; align-items: center; margin-left: 14px; padding-left: 16px; border-left: 1px solid var(--line); opacity: .92; }
+  .jic { display: flex; align-items: center; margin-left: 0; padding-left: 0; border-left: 1px solid transparent; opacity: .92; transition: margin-left .25s, padding-left .25s, border-color .25s; }
+  header#top.show-logo .jic { margin-left: 14px; padding-left: 14px; border-left-color: var(--line); }
   .jic:hover { opacity: 1; }
   .jic img { display: block; height: 34px; width: auto; }
   /* Masthead: the big logo, all white, with the opening sentence */
@@ -68,7 +69,10 @@
     -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   }
   .hero-video figcaption { color: var(--muted); font-size: 12px; margin-top: 10px; line-height: 1.45; }
-  .hero p.leader { color: var(--text); margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+  .pi { display: flex; align-items: center; gap: 18px; margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+  .pi-photo { flex: none; display: block; border-radius: 50%; }
+  .pi-photo img { display: block; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+  .hero .pi p.leader { color: var(--text); margin: 0; font-size: 14.5px; }
 
   /* Small uppercase section headings, as in SynaptoSnap's side panels */
   section { padding: 8px 0 40px; }
@@ -117,7 +121,7 @@
     nav a { padding: 5px 6px; }
   }
   @media (max-width: 480px) {
-    .jic { margin-left: 6px; padding-left: 10px; }
+    header#top.show-logo .jic { margin-left: 10px; padding-left: 10px; }
     .jic img { height: 24px; }
     header#top.show-logo nav a[href*="github.com"] { display: none; } /* make room for the small logo */
     .hero-video { width: min(260px, 72%); margin: 0 auto; }
@@ -129,13 +133,13 @@
 <header id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Morgan Group: back to top" tabindex="-1"><img src="logo/morgan-group-logo-white.svg" alt="Morgan Group" width="77" height="34"></a>
+    <a class="jic" href="https://www.jic.ac.uk/" aria-label="John Innes Centre website"><img src="logo/jic-logo-white.svg" alt="John Innes Centre" width="67" height="30"></a>
     <span class="spacer"></span>
     <nav>
       <a href="#tools">Tools</a>
       <a href="#publications">Publications</a>
       <a href="https://github.com/MorganGroup-JIC">GitHub</a>
     </nav>
-    <a class="jic" href="https://www.jic.ac.uk/" aria-label="John Innes Centre website"><img src="logo/jic-logo-white.svg" alt="John Innes Centre" width="67" height="30"></a>
   </div>
 </header>
 
@@ -143,14 +147,17 @@
   <div class="masthead">
     <div class="wrap">
       <h1><img id="bigLogo" src="logo/morgan-group-logo-white.svg" alt="Morgan Group" width="330" height="147"></h1>
-      <p class="lede">The Morgan group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
+      <p class="lede">The Morgan Group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
     </div>
   </div>
   <div class="wrap hero">
     <div>
       <p>Meiosis is a special type of cell division that produces sex cells (sperm and eggs in humans, pollen and eggs in plants). During meiosis, chromosomes are reshuffled by the exchange of large segments of DNA. This DNA exchange, known as recombination, generates genetic diversity in offspring and is essential for evolution, fertility and selective breeding. Despite being studied for over a century, the molecular mechanisms that determine where, and how many, DNA recombination events occur during meiosis remain somewhat mysterious.</p>
       <p>By employing state-of-the-art microscopy and other complementary experimental approaches, Chris aims to comprehensively understand how meiotic recombination is controlled and how it is affected by climate change. Generating mechanistic insights into this highly conserved aspect of eukaryotic genetics could drive future innovation in plant and animal breeding.</p>
-      <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
+      <div class="pi">
+        <a class="pi-photo" href="https://www.jic.ac.uk/people/chris-morgan/" aria-hidden="true" tabindex="-1"><img src="media/chris-morgan.jpg" alt="" width="92" height="92"></a>
+        <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
+      </div>
     </div>
     <figure class="hero-video">
       <video id="turntable" autoplay muted loop playsinline preload="auto" poster="media/turntable-stacked-poster.jpg" aria-label="A 3D-SIM image of a meiotic nucleus (top) and its traced chromosome axes (bottom), rotating together">
