@@ -15,7 +15,8 @@
      Merriweather Bold / Heavy Italic for headlines, Lato Light / Regular for body text (fonts/). */
   :root {
     --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
-    --muted: #8d95a3; --accent: #b9c0d9; --accent-ink: #003976; --accent-2: #6e80ad; --navy: #003976; /* JIC logo blues */
+    --muted: #8d95a3; --accent: #77c3b9; --accent-ink: #101216; --accent-2: #6982a7; /* JIC palette: Pantone 563 teal, 5415 slate */
+    --gold: #debb1d; --coral: #ec585b; --sage: #70a585; --grey: #4d555b; /* Pantone 117, 710, 556, 432 */
     --ctl: #22262e; --ctl-hover: #282d37;
     --head: "Merriweather", Georgia, "Times New Roman", serif;
     --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -30,17 +31,15 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   /* Links in running text: underlined in JIC mid blue so they stand out from the light text */
-  .hero p a, .hero figcaption a, footer a { text-decoration: underline; text-decoration-color: rgba(110, 128, 173, .8); text-underline-offset: 3px; }
+  .hero p a, .hero figcaption a, footer a { text-decoration: underline; text-decoration-color: rgba(105, 130, 167, .9); text-underline-offset: 3px; }
   .hero p a:hover, .hero figcaption a:hover, footer a:hover { color: #fff; text-decoration-color: var(--accent); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
   /* Top bar, as in SynaptoSnap */
   header#top { background: var(--panel); border-bottom: 1px solid var(--line); }
-  header#top .wrap { display: flex; align-items: center; gap: 8px; height: 52px; }
-  .brand { display: flex; align-items: center; }
-  .brand img { display: block; height: 32px; width: auto; }
-  .sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
-  .org { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  header#top .wrap { display: flex; align-items: center; gap: 8px; height: 46px; }
+  .org { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+  .org:hover { color: var(--text); text-decoration: none; }
   .spacer { flex: 1; }
   nav { display: flex; gap: 4px; }
   nav a { color: var(--muted); font-size: 13.5px; font-weight: 400; padding: 4px 8px; border-radius: 6px; }
@@ -71,7 +70,7 @@
   }
 
   .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
-  .tag.accent { color: var(--accent); border-color: rgba(110, 128, 173, .6); }
+  .tag.accent { color: var(--accent); border-color: rgba(119, 195, 185, .45); }
 
   /* Tool cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
@@ -86,7 +85,7 @@
     font: inherit; font-size: 13px; color: var(--text); background: var(--ctl); border: 1px solid var(--line);
     border-radius: 6px; padding: 5px 12px; white-space: nowrap;
   }
-  .btn:hover { border-color: #47505f; background: var(--ctl-hover); text-decoration: none; }
+  .btn:hover { border-color: var(--grey); background: var(--ctl-hover); text-decoration: none; }
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 400; }
   .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
@@ -105,7 +104,7 @@
   @media (max-width: 680px) {
     .hero { padding-top: 32px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .hero-video { width: min(260px, 72%); margin: 0 auto; }
-    .sep, .org { display: none; }
+    .org { font-size: 13px; }
   }
 </style>
 </head>
@@ -113,9 +112,7 @@
 
 <header id="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Morgan Group home"><img src="logo/morgan-group-logo-dark.svg" alt="Morgan Group"></a>
-    <span class="sep"></span>
-    <span class="org">John Innes Centre</span>
+    <a class="org" href="https://www.jic.ac.uk/">John Innes Centre</a>
     <span class="spacer"></span>
     <nav>
       <a href="#tools">Tools</a>
