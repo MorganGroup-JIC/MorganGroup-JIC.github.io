@@ -31,11 +31,11 @@ The layout, colours, logos and video are not in the editor; they are in `index.h
 
 ### Who can edit
 
-Two things are needed: membership of MorganGroup-JIC (checked by the sign-in service) and write access to this repository (checked by GitHub). Organisation owners have both. For everyone else, use a team:
+Two things are needed: membership of MorganGroup-JIC (checked by the sign-in service) and write access to this repository (checked by GitHub). Organisation owners have both. Everyone else gets write access through the [Website editors](https://github.com/orgs/MorganGroup-JIC/teams/website-editors) team, which can write to this repository and nothing else.
 
-1. In the organisation, go to **Teams > New team** and create **Website editors**.
-2. In this repository, go to **Settings > Collaborators and teams > Add teams**, choose **Website editors**, and give it **Write**.
-3. Add or remove people in the team.
+- **Add someone already in the organisation:** open the team and click **Add a member**. Team maintainers can do this, as well as owners.
+- **Add someone new to the organisation:** an owner invites them under **People > Invite member** and ticks **Website editors** in the invitation. GitHub doesn't let team maintainers invite people into the organisation; they can only add existing members.
+- **Let an editor add other editors:** in the team's **Members** tab, change their role to **Maintainer**.
 
 Someone removed from the team can no longer save. Someone who leaves the organisation can't sign in again, and is signed out at their next token renewal.
 
