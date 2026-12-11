@@ -8,11 +8,12 @@ Go to **<https://morgangroup-jic.github.io/admin/>** and click **Sign In with Gi
 
 You can sign in if you are a member of the [MorganGroup-JIC](https://github.com/MorganGroup-JIC) organisation on GitHub **and** have write access to this repository (see [Who can edit](#who-can-edit)). The first time, GitHub asks you to authorise the *Morgan Group website editor* app.
 
-The editor has three pages:
+The editor has four pages:
 
 | Page | What's on it |
 |---|---|
 | **Introduction** | The opening sentence, the introduction paragraphs, the group leader's photo and text, the video caption, and the description search engines show |
+| **People** | One card per person: name, role, photo, a short bio and a profile link. On the site they appear in a carousel, in a new random order on every visit. Without a photo, a person's initials are shown. Remove everyone and the People section, and its menu link, disappear. |
 | **Tools** | One card per tool: name, icon, description, tags and the two buttons' links. Drag cards to reorder them. |
 | **Publications** | The selected publications (title, authors, journal, year, DOI link) and the buttons under them |
 
@@ -24,7 +25,7 @@ The layout, colours, logos and video are not in the editor; they are in `index.h
 
 ## How it works
 
-- **The page.** `index.html` is a template. GitHub Pages runs [Jekyll](https://jekyllrb.com/) on every change, filling it in from the files in `_data/` (`home.yml`, `tools.yml`, `publications.yml`). You can also edit those files directly on GitHub.
+- **The page.** `index.html` is a template. GitHub Pages runs [Jekyll](https://jekyllrb.com/) on every change, filling it in from the files in `_data/` (`home.yml`, `people.yml`, `tools.yml`, `publications.yml`). You can also edit those files directly on GitHub.
 - **The editor.** `admin/` holds [Sveltia CMS](https://sveltiacms.app/), an open-source editor that runs in the browser. `admin/config.yml` lists the editable fields. It loads the latest Sveltia CMS from its CDN, as Sveltia recommends, so security fixes arrive without anyone updating it.
 - **Signing in.** A web page can't keep a secret, so signing in with GitHub goes through a small service of ours, in `cms-auth/`, which runs free on Cloudflare Workers. It turns away anyone who isn't a member of MorganGroup-JIC. It only hands the GitHub token to this website, and it checks membership again each time the token is renewed (every 8 hours).
 - **What a token can do.** Sign-in uses a GitHub App that belongs to the organisation and is installed on this repository only. An editor's token can change this website and nothing else on their GitHub account. GitHub also refuses saves from anyone without write access.
