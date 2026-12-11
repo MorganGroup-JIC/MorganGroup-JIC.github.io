@@ -1,10 +1,16 @@
+---
+# Jekyll fills this page in from the files in _data/ (home.yml, tools.yml, publications.yml),
+# which lab members edit in the website editor at /admin. Layout and styling stay here.
+---
+{%- assign home = site.data.home -%}
+{%- assign pubs = site.data.publications -%}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morgan Group · John Innes Centre</title>
-<meta name="description" content="The Morgan Group at the John Innes Centre studies how meiotic recombination is controlled in plants, and builds open-source tools for meiosis research.">
+<meta name="description" content="{{ home.description | strip | escape }}">
 <meta name="theme-color" content="#181b21">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preload" href="fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -149,31 +155,57 @@
   <div class="masthead">
     <div class="wrap">
       <h1><img id="bigLogo" src="logo/morgan-group-logo-white.svg" alt="Morgan Group" width="330" height="147"></h1>
-      <p class="lede">The Morgan Group studies the molecular mechanisms of meiotic recombination, utilizing <i>Arabidopsis</i> and wheat as model organisms.</p>
+      <p class="lede">{{ home.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
     </div>
   </div>
   <div class="wrap hero">
     <div>
-      <p>Meiosis is a special type of cell division that produces sex cells (sperm and eggs in humans, pollen and eggs in plants). During meiosis, chromosomes are reshuffled by the exchange of large segments of DNA. This DNA exchange, known as recombination, generates genetic diversity in offspring and is essential for evolution, fertility and selective breeding. Despite being studied for over a century, the molecular mechanisms that determine where, and how many, DNA recombination events occur during meiosis remain somewhat mysterious.</p>
-      <p>By employing state-of-the-art microscopy and other complementary experimental approaches, Chris aims to comprehensively understand how meiotic recombination is controlled and how it is affected by climate change. Generating mechanistic insights into this highly conserved aspect of eukaryotic genetics could drive future innovation in plant and animal breeding.</p>
+      {{ home.intro | markdownify }}
+      {%- assign photo = home.leader.photo | strip %}{% assign photo_link = home.leader.link | strip %}{% assign leader_text = home.leader.text | strip %}
+      {%- if photo != '' or leader_text != '' %}
       <div class="pi">
-        <a class="pi-photo" href="https://www.jic.ac.uk/people/chris-morgan/" aria-hidden="true" tabindex="-1"><img src="media/chris-morgan.jpg" alt="" width="124" height="124"></a>
-        <p class="leader">Led by <a href="https://www.jic.ac.uk/people/chris-morgan/">Dr Chris Morgan</a>, Royal Society University Research Fellow, within the <a href="https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/">Building Robustness in Crops</a> programme.</p>
+        {%- if photo != '' %}
+        {%- if photo_link != '' %}
+        <a class="pi-photo" href="{{ photo_link | escape }}" aria-hidden="true" tabindex="-1"><img src="{{ photo | escape }}" alt="" width="124" height="124"></a>
+        {%- else %}
+        <span class="pi-photo"><img src="{{ photo | escape }}" alt="" width="124" height="124"></span>
+        {%- endif %}
+        {%- endif %}
+        <p class="leader">{{ leader_text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
       </div>
+      {%- endif %}
     </div>
     <figure class="hero-video">
       <video id="turntable" autoplay muted loop playsinline preload="auto" poster="media/turntable-stacked-poster.jpg" aria-label="A 3D-SIM image of a meiotic nucleus (top) and its traced chromosome axes (bottom), rotating together">
         <source src="media/turntable-stacked.webm" type="video/webm">
         <source src="media/turntable-stacked.mp4" type="video/mp4">
       </video>
-      <figcaption>3D-SIM of a meiotic nucleus (top) and its traced chromosome axes (bottom), rendered in <a href="https://morgangroup-jic.github.io/SynaptoSnap/">SynaptoSnap</a>.</figcaption>
+      <figcaption>{{ home.video_caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
     </figure>
   </div>
 
   <section id="tools">
     <div class="wrap">
       <h2>Tools</h2>
-      <div class="grid" id="tool-grid"></div>
+      <div class="grid" id="tool-grid">
+        {%- for t in site.data.tools %}
+        {%- assign icon = t.icon | strip %}{% assign app = t.site | strip %}{% assign repo = t.repo | strip %}
+        <article class="card">
+          <div class="card-head">
+            {%- if icon != '' %}<img src="{{ icon | escape }}" alt="">{% endif %}
+            <div>
+              <h3>{{ t.name | escape }}</h3>
+              <div class="tags">{% for tag in t.tags %}{% assign tag = tag | strip %}{% if tag != '' %}<span class="tag">{{ tag | escape }}</span>{% endif %}{% endfor %}</div>
+            </div>
+          </div>
+          {{ t.description | markdownify }}
+          <div class="btns">
+            {%- if app != '' %}<a class="btn primary" href="{{ app | escape }}">Open app</a>{% endif %}
+            {%- if repo != '' %}<a class="btn" href="{{ repo | escape }}">Source on GitHub</a>{% endif %}
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
     </div>
   </section>
 
@@ -181,22 +213,23 @@
     <div class="wrap">
       <h2>Selected publications</h2>
       <ol class="pubs">
+        {%- for p in pubs.selected %}
+        {%- assign ptitle = p.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
+        {%- assign meta = '' | split: '' %}
+        {%- assign part = p.authors | strip | escape %}{% if part != '' %}{% assign meta = meta | push: part %}{% endif %}
+        {%- assign part = p.journal | strip | escape %}{% if part != '' %}{% assign part = part | prepend: '<i>' | append: '</i>' %}{% assign meta = meta | push: part %}{% endif %}
+        {%- assign part = p.year | append: '' | strip %}{% if part != '' %}{% assign meta = meta | push: part %}{% endif %}
+        {%- assign plink = p.link | strip %}
         <li>
-          <a class="pub-title" href="https://doi.org/10.1016/j.pbi.2024.102570">HEI10 coarsening, chromatin and sequence polymorphism shape the plant meiotic recombination landscape</a>
-          <span class="pub-meta">Morgan C, Howard M, Henderson IR · <i>Current Opinion in Plant Biology</i> · 2024</span>
+          {% if plink != '' %}<a class="pub-title" href="{{ plink | escape }}">{{ ptitle }}</a>{% else %}<span class="pub-title">{{ ptitle }}</span>{% endif %}
+          <span class="pub-meta">{{ meta | join: ' · ' }}</span>
         </li>
-        <li>
-          <a class="pub-title" href="https://doi.org/10.7554/eLife.79408">Coarsening dynamics can explain meiotic crossover patterning in both the presence and absence of the synaptonemal complex</a>
-          <span class="pub-meta">Fozard JA, Morgan C, Howard M · <i>eLife</i> · 2023</span>
-        </li>
-        <li>
-          <a class="pub-title" href="https://doi.org/10.1038/s41467-021-24827-w">Diffusion-mediated HEI10 coarsening can explain meiotic crossover positioning in <i>Arabidopsis</i></a>
-          <span class="pub-meta">Morgan C, Fozard J, Hartley M, Henderson I, Bomblies K, Howard M · <i>Nature Communications</i> · 2021</span>
-        </li>
+        {%- endfor %}
       </ol>
       <div class="btns">
-        <a class="btn" href="https://jic.ac.uk/research-impact/publications/?author_id=morganch">All publications at JIC</a>
-        <a class="btn" href="https://www.jic.ac.uk/people/chris-morgan/">Chris Morgan's JIC profile</a>
+        {%- for l in pubs.links %}{% assign url = l.url | strip %}{% if url != '' %}
+        <a class="btn" href="{{ url | escape }}">{{ l.label | escape }}</a>{% endif %}
+        {%- endfor %}
       </div>
     </div>
   </section>
@@ -204,63 +237,12 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> Morgan Group, <a href="https://www.jic.ac.uk/">John Innes Centre</a>, Norwich, UK</span>
+    <span>© <span id="year">{{ site.time | date: '%Y' }}</span> Morgan Group, <a href="https://www.jic.ac.uk/">John Innes Centre</a>, Norwich, UK</span>
     <a href="https://github.com/MorganGroup-JIC">github.com/MorganGroup-JIC</a>
   </div>
 </footer>
 
 <script>
-  // ── Add new tools here ────────────────────────────────────────────────
-  // Each entry becomes a card. `site` is the tool's GitHub Pages URL, `repo`
-  // its GitHub repository and `icon` an image URL; all three are optional.
-  const TOOLS = [
-    {
-      name: "SynaptoSnap",
-      icon: "https://morgangroup-jic.github.io/SynaptoSnap/icon.svg?v=abd6848f",
-      description: "Visualise and annotate synaptonemal complexes of Arabidopsis male meiocytes at pachytene in 3D-SIM .czi files. Runs in Edge or Chrome on your own computer, offline; files are never uploaded.",
-      tags: ["3D-SIM", "Microscopy", "Meiosis"],
-      site: "https://morgangroup-jic.github.io/SynaptoSnap/",
-      repo: "https://github.com/MorganGroup-JIC/SynaptoSnap",
-    },
-    {
-      name: "FociMapper",
-      icon: "https://morgangroup-jic.github.io/FociMapper/icon.svg?v=396e025e",
-      description: "Measure HEI10 (or other) foci along chromosome axes traced in SNT. Load a 3D TIFF stack and its traces to get intensity profiles, called foci, and their positions and intensities as a CSV. Runs in your browser; images are never uploaded.",
-      tags: ["Image analysis", "Foci", "SNT"],
-      site: "https://morgangroup-jic.github.io/FociMapper/",
-      repo: "https://github.com/MorganGroup-JIC/FociMapper",
-    },
-    {
-      name: "HEI10Sim",
-      icon: "https://morgangroup-jic.github.io/HEI10/icon.svg?v=08ad1841",
-      description: "Run the HEI10 coarsening model of meiotic crossover positioning (Morgan, Fozard et al. 2021) in your browser. Watch crossovers emerge on a single bivalent, or simulate whole cells and compare crossover numbers and positions across conditions.",
-      tags: ["Modelling", "Crossovers", "HEI10"],
-      site: "https://morgangroup-jic.github.io/HEI10/",
-      repo: "https://github.com/MorganGroup-JIC/HEI10",
-    },
-  ];
-  // ──────────────────────────────────────────────────────────────────────
-
-  const el = (tag, props = {}, ...kids) => {
-    const n = Object.assign(document.createElement(tag), props);
-    n.append(...kids);
-    return n;
-  };
-
-  const grid = document.getElementById("tool-grid");
-  for (const t of TOOLS) {
-    const head = el("div", { className: "card-head" });
-    if (t.icon) head.append(el("img", { src: t.icon, alt: "" }));
-    head.append(el("div", {},
-      el("h3", {}, t.name),
-      el("div", { className: "tags" }, ...(t.tags || []).map(x => el("span", { className: "tag" }, x))),
-    ));
-    const btns = el("div", { className: "btns" });
-    if (t.site) btns.append(el("a", { className: "btn primary", href: t.site }, "Open app"));
-    if (t.repo) btns.append(el("a", { className: "btn", href: t.repo }, "Source on GitHub"));
-    grid.append(el("article", { className: "card" }, head, el("p", {}, t.description), btns));
-  }
-
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // Show the small logo in the header once the big one has scrolled out of view.

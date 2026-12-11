@@ -1,0 +1,18 @@
+# Top of the home page. Edit it in the website editor (https://morgangroup-jic.github.io/admin/).
+# Text takes Markdown: *italic*, **bold**, [link text](https://...).
+
+lede: The Morgan Group studies the molecular mechanisms of meiotic recombination, utilizing *Arabidopsis* and wheat as model organisms.
+
+intro: |
+  Meiosis is a special type of cell division that produces sex cells (sperm and eggs in humans, pollen and eggs in plants). During meiosis, chromosomes are reshuffled by the exchange of large segments of DNA. This DNA exchange, known as recombination, generates genetic diversity in offspring and is essential for evolution, fertility and selective breeding. Despite being studied for over a century, the molecular mechanisms that determine where, and how many, DNA recombination events occur during meiosis remain somewhat mysterious.
+
+  By employing state-of-the-art microscopy and other complementary experimental approaches, Chris aims to comprehensively understand how meiotic recombination is controlled and how it is affected by climate change. Generating mechanistic insights into this highly conserved aspect of eukaryotic genetics could drive future innovation in plant and animal breeding.
+
+leader:
+  photo: /media/chris-morgan.jpg
+  link: https://www.jic.ac.uk/people/chris-morgan/
+  text: Led by [Dr Chris Morgan](https://www.jic.ac.uk/people/chris-morgan/), Royal Society University Research Fellow, within the [Building Robustness in Crops](https://www.jic.ac.uk/research-impact/our-strategic-research-programmes/building-robustness-in-crops-bric/) programme.
+
+video_caption: 3D-SIM of a meiotic nucleus (top) and its traced chromosome axes (bottom), rendered in [SynaptoSnap](https://morgangroup-jic.github.io/SynaptoSnap/).
+
+description: The Morgan Group at the John Innes Centre studies how meiotic recombination is controlled in plants, and builds open-source tools for meiosis research.

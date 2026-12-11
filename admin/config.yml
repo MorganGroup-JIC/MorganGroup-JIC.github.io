@@ -1,0 +1,184 @@
+# Website editor for morgangroup-jic.github.io, opened at https://morgangroup-jic.github.io/admin/
+# It runs Sveltia CMS (https://sveltiacms.app/docs) and saves each change as a commit to this repository.
+# How it's set up, and who can sign in: README.md.
+
+backend:
+  name: github
+  repo: MorganGroup-JIC/MorganGroup-JIC.github.io
+  branch: main
+  # The sign-in service in cms-auth/, running on Cloudflare. It only lets in members of MorganGroup-JIC.
+  base_url: https://morgan-group-website-login.YOUR-SUBDOMAIN.workers.dev
+  # "Sign In with GitHub" only, so every sign-in goes through that membership check
+  auth_methods: [oauth]
+  commit_messages:
+    create: "Website editor: add {{path}}"
+    update: "Website editor: update {{path}}"
+    delete: "Website editor: delete {{path}}"
+    uploadMedia: "Website editor: upload {{path}}"
+    deleteMedia: "Website editor: delete {{path}}"
+
+app_title: Morgan Group website
+logo:
+  src: /icon.svg
+site_url: https://morgangroup-jic.github.io
+display_url: https://morgangroup-jic.github.io
+
+# Uploaded pictures go in media/ and are linked as /media/<file>
+media_folder: media
+public_folder: /media
+
+output:
+  omit_empty_optional_fields: true
+
+editor:
+  preview: false
+
+collections:
+  - name: website
+    label: Website
+    icon: home
+    description: The home page's text, pictures and lists. Changes go live about a minute after you save.
+    files:
+      - name: home
+        label: Introduction
+        icon: article
+        file: _data/home.yml
+        fields:
+          - name: lede
+            label: Opening sentence
+            hint: Shown large, beside the logo.
+            widget: markdown
+            multiline: false
+            buttons: [bold, italic, link]
+            editor_components: []
+          - name: intro
+            label: Introduction
+            hint: The paragraphs under the logo. Use italics for species names.
+            widget: markdown
+            buttons: [bold, italic, link]
+            editor_components: []
+          - name: leader
+            label: Group leader
+            widget: object
+            fields:
+              - name: photo
+                label: Photo
+                hint: Shown in a circle 124 pixels across, so a square photo works best.
+                widget: image
+                required: false
+              - name: link
+                label: Photo links to
+                hint: For example the leader's JIC profile.
+                widget: string
+                required: false
+              - name: text
+                label: Text beside the photo
+                widget: markdown
+                multiline: false
+                buttons: [bold, italic, link]
+                editor_components: []
+          - name: video_caption
+            label: Caption under the video
+            widget: markdown
+            multiline: false
+            buttons: [bold, italic, link]
+            editor_components: []
+          - name: description
+            label: Search engine description
+            hint: Not shown on the page. Search engines and link previews show it. One or two sentences.
+            widget: text
+
+      - name: tools
+        label: Tools
+        icon: build
+        file: _data/tools.yml
+        fields:
+          - name: tools
+            label: Tools
+            label_singular: tool
+            hint: Drag to change the order of the cards.
+            widget: list
+            root: true
+            summary: "{{fields.name}}"
+            collapsed: true
+            fields:
+              - name: name
+                label: Name
+                widget: string
+              - name: icon
+                label: Icon
+                hint: Upload a square image, or give the address of the tool's icon.
+                widget: image
+                required: false
+              - name: description
+                label: Description
+                widget: markdown
+                multiline: false
+                buttons: [bold, italic, link]
+                editor_components: []
+              - name: tags
+                label: Tags
+                hint: Short labels, separated by commas.
+                widget: list
+                required: false
+              - name: site
+                label: App address
+                hint: Where the "Open app" button goes, usually https://morgangroup-jic.github.io/<RepoName>/. Leave empty for no button.
+                widget: string
+                required: false
+              - name: repo
+                label: Source code address
+                hint: Where the "Source on GitHub" button goes. Leave empty for no button.
+                widget: string
+                required: false
+
+      - name: publications
+        label: Publications
+        icon: menu_book
+        file: _data/publications.yml
+        fields:
+          - name: selected
+            label: Selected publications
+            label_singular: publication
+            hint: In the order shown on the page. Drag to reorder.
+            widget: list
+            summary: "{{fields.year}} · {{fields.title}}"
+            collapsed: true
+            fields:
+              - name: title
+                label: Title
+                hint: Use italics for species names.
+                widget: markdown
+                multiline: false
+                buttons: [italic]
+                editor_components: []
+              - name: authors
+                label: Authors
+                hint: For example "Morgan C, Fozard J, Howard M".
+                widget: string
+              - name: journal
+                label: Journal
+                widget: string
+                required: false
+              - name: year
+                label: Year
+                widget: number
+                value_type: int
+                required: false
+              - name: link
+                label: Link
+                hint: Usually the DOI address, e.g. https://doi.org/10.7554/eLife.79408
+                widget: string
+                required: false
+          - name: links
+            label: Buttons under the list
+            label_singular: button
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - name: label
+                label: Button text
+                widget: string
+              - name: url
+                label: Link
+                widget: string

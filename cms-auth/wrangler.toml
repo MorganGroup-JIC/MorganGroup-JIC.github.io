@@ -1,0 +1,15 @@
+# Cloudflare Workers settings for the website editor's sign-in service (worker.js).
+# Deploy from this folder with:   npx wrangler deploy
+# The GitHub App's credentials are secrets, set once and never committed:
+#   npx wrangler secret put GITHUB_CLIENT_ID
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+# Full steps: README.md in the repository root.
+
+name = "morgan-group-website-login"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORG = "MorganGroup-JIC"
+ALLOWED_ORIGINS = "https://morgangroup-jic.github.io"
