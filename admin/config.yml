@@ -88,6 +88,48 @@ collections:
             hint: Not shown on the page. Search engines and link previews show it. One or two sentences.
             widget: text
 
+      - name: people
+        label: People
+        icon: group
+        file: _data/people.yml
+        fields:
+          - name: people
+            label: People
+            label_singular: person
+            hint: Shown as a carousel, in a new random order on every visit. Remove everyone to hide the People section.
+            widget: list
+            root: true
+            required: false
+            summary: "{{fields.name}} · {{fields.role}}"
+            collapsed: true
+            fields:
+              - name: name
+                label: Name
+                widget: string
+              - name: role
+                label: Role
+                hint: For example "PhD student" or "Postdoctoral researcher".
+                widget: string
+                required: false
+              - name: photo
+                label: Photo
+                hint: Shown in a circle, so a square photo works best. Without one, their initials are shown.
+                widget: image
+                required: false
+              - name: bio
+                label: Short bio
+                hint: One or two sentences.
+                widget: markdown
+                multiline: false
+                buttons: [bold, italic, link]
+                editor_components: []
+                required: false
+              - name: link
+                label: Profile link
+                hint: Their JIC profile, ORCID or own page. Their name links to it.
+                widget: string
+                required: false
+
       - name: tools
         label: Tools
         icon: build

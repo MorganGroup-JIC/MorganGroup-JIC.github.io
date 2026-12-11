@@ -4,6 +4,9 @@
 ---
 {%- assign home = site.data.home -%}
 {%- assign pubs = site.data.publications -%}
+{%- comment -%} People with a name; with none, the People section and its menu link are left out {%- endcomment -%}
+{%- assign people_count = 0 -%}
+{%- for p in site.data.people -%}{%- assign pname = p.name | strip -%}{%- if pname != '' -%}{%- assign people_count = people_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -109,6 +112,39 @@
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 400; }
   .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
+  /* People: a carousel of cards in a random order (shuffled by the script under the list) */
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .section-head h2 { margin: 0; padding: 4px 0 0; border: 0; }
+  .carousel-nav { display: flex; gap: 6px; }
+  .carousel-nav[hidden] { display: none; }
+  .carousel-btn {
+    font: inherit; font-size: 18px; line-height: 1; width: 30px; height: 28px; padding: 0 0 2px; display: grid; place-items: center;
+    color: var(--text); background: var(--ctl); border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+  }
+  .carousel-btn:hover:not(:disabled) { border-color: var(--grey); background: var(--ctl-hover); }
+  .carousel-btn:disabled { opacity: .35; cursor: default; }
+  .people-track {
+    list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; gap: 14px;
+    grid-auto-columns: calc((100% - 3 * 14px) / 4); /* four cards across; fewer on narrow screens */
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .people-track::-webkit-scrollbar { display: none; }
+  .people-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
+  .person {
+    scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 16px 18px;
+  }
+  .person-photo { display: block; flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+  .person .initials { display: grid; place-items: center; background: var(--ctl); color: var(--text); font-family: var(--head); font-size: 28px; font-weight: 700; letter-spacing: .03em; }
+  .person h3 { margin: 12px 0 2px; font-family: var(--head); font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+  .person h3 a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .person h3 a:hover { color: #fff; text-decoration-color: #fff; }
+  .person-role { margin: 0 0 8px; color: #9fb1cc; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .person-bio { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  @media (max-width: 860px) { .people-track { grid-auto-columns: calc((100% - 2 * 14px) / 3); } }
+  @media (max-width: 680px) { .people-track { grid-auto-columns: calc((100% - 14px) / 2); } }
+  @media (max-width: 480px) { .people-track { grid-auto-columns: 78%; } } /* the next card peeks in, inviting a swipe */
+
   /* Publications */
   ol.pubs { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
   ol.pubs li { background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
@@ -128,6 +164,9 @@
     .masthead .lede { font-size: 18.5px; }
     nav a { padding: 5px 6px; }
   }
+  @media (max-width: 540px) {
+    header#top.show-logo .brand { width: 21.5px; } /* narrow screens: only the chromosome mark (the logo's left 21.5 px), so the menu fits */
+  }
   @media (max-width: 480px) {
     header#top.show-logo .jic { margin-left: 10px; padding-left: 10px; }
     .jic img { height: 24px; }
@@ -144,6 +183,9 @@
     <a class="jic" href="https://www.jic.ac.uk/" aria-label="John Innes Centre website"><img src="logo/jic-logo-white.svg" alt="John Innes Centre" width="67" height="30"></a>
     <span class="spacer"></span>
     <nav>
+      {%- if people_count > 0 %}
+      <a href="#people">People</a>
+      {%- endif %}
       <a href="#tools">Tools</a>
       <a href="#publications">Publications</a>
       <a href="https://github.com/MorganGroup-JIC">GitHub</a>
@@ -183,6 +225,48 @@
       <figcaption>{{ home.video_caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
     </figure>
   </div>
+
+  {%- if people_count > 0 %}
+  <section id="people" aria-roledescription="carousel" aria-label="People">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>People</h2>
+        <div class="carousel-nav" hidden>
+          <button type="button" class="carousel-btn" id="people-prev" aria-controls="people-track" aria-label="Previous">‹</button>
+          <button type="button" class="carousel-btn" id="people-next" aria-controls="people-track" aria-label="Next">›</button>
+        </div>
+      </div>
+      <ul class="people-track" id="people-track" tabindex="0" aria-label="People in the group, in a random order">
+        {%- for p in site.data.people %}
+        {%- assign pname = p.name | strip %}{% if pname == '' %}{% continue %}{% endif %}
+        {%- assign prole = p.role | strip %}{% assign pphoto = p.photo | strip %}{% assign pbio = p.bio | strip %}{% assign plink = p.link | strip %}
+        {%- assign words = pname | split: ' ' %}
+        <li class="person">
+          {% if pphoto != '' %}<img class="person-photo" src="{{ pphoto | escape }}" alt="" width="96" height="96" loading="lazy">{% else %}<span class="person-photo initials" aria-hidden="true">{{ words.first | slice: 0 | upcase }}{% if words.size > 1 %}{{ words.last | slice: 0 | upcase }}{% endif %}</span>{% endif %}
+          <h3>{% if plink != '' %}<a href="{{ plink | escape }}">{{ pname | escape }}</a>{% else %}{{ pname | escape }}{% endif %}</h3>
+          {%- if prole != '' %}
+          <p class="person-role">{{ prole | escape }}</p>
+          {%- endif %}
+          {%- if pbio != '' %}
+          <p class="person-bio">{{ pbio | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      <script>
+        // A new random order on every visit (Fisher–Yates shuffle), done before the cards are first shown
+        (() => {
+          const track = document.getElementById("people-track"), cards = [...track.children];
+          for (let i = cards.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [cards[i], cards[j]] = [cards[j], cards[i]];
+          }
+          track.append(...cards);
+        })();
+      </script>
+    </div>
+  </section>
+  {%- endif %}
 
   <section id="tools">
     <div class="wrap">
@@ -250,6 +334,30 @@
   if (bigLogo && "IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => topBar.classList.toggle("show-logo", !e.isIntersecting),
       { rootMargin: "-52px 0px 0px 0px" }).observe(bigLogo);
+  }
+
+  // People carousel: the arrows move one card at a time, and only show when the cards don't all fit.
+  // Swiping, trackpads and the keyboard (arrow keys once the list has focus) scroll it as well.
+  const peopleTrack = document.getElementById("people-track");
+  if (peopleTrack) {
+    const nav = document.querySelector("#people .carousel-nav");
+    const prev = document.getElementById("people-prev"), next = document.getElementById("people-next");
+    const motion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const step = () => {
+      const card = peopleTrack.firstElementChild;
+      return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(peopleTrack).columnGap) || 0) : peopleTrack.clientWidth;
+    };
+    const update = () => {
+      const max = peopleTrack.scrollWidth - peopleTrack.clientWidth;
+      nav.hidden = max <= 1;
+      prev.disabled = peopleTrack.scrollLeft <= 1;
+      next.disabled = peopleTrack.scrollLeft >= max - 1;
+    };
+    prev.addEventListener("click", () => peopleTrack.scrollBy({ left: -step(), behavior: motion }));
+    next.addEventListener("click", () => peopleTrack.scrollBy({ left: step(), behavior: motion }));
+    peopleTrack.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   // Respect "reduce motion": show the still frame with controls instead of auto-playing.
