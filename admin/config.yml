@@ -19,7 +19,7 @@ backend:
 
 app_title: Morgan Group website
 logo:
-  src: /admin/logo.svg
+  src: /icon.svg
 site_url: https://morgangroup-jic.github.io
 display_url: https://morgangroup-jic.github.io
 
