@@ -2,25 +2,4 @@
 # Edit them in the website editor (https://morgangroup-jic.github.io/admin/). With nobody listed,
 # the People section and its menu link disappear. These six are placeholders: replace or remove them.
 
-- name: Ada Placeholder
-  role: Postdoctoral researcher
-  bio: Example profile. Replace or remove it in the website editor.
-
-- name: Ben Example
-  role: PhD student
-  bio: Example profile. Replace or remove it in the website editor.
-
-- name: Cara Sample
-  role: PhD student
-  bio: Example profile with a longer bio, to show how a few sentences fit on a card. Replace or remove it in the website editor.
-
-- name: Dev Mockup
-  role: Research assistant
-
-- name: Eli Template
-  role: Visiting researcher
-  bio: Example profile. Replace or remove it in the website editor.
-
-- name: Fran Filler
-  role: Rotation student
-  bio: Example profile. Replace or remove it in the website editor.
+[]
