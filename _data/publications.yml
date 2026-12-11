@@ -1,0 +1,25 @@
+# Selected publications, in the order shown, and the buttons under them.
+# Edit them in the website editor (https://morgangroup-jic.github.io/admin/). Titles take Markdown: *Arabidopsis*.
+
+selected:
+  - title: HEI10 coarsening, chromatin and sequence polymorphism shape the plant meiotic recombination landscape
+    authors: Morgan C, Howard M, Henderson IR
+    journal: Current Opinion in Plant Biology
+    year: 2024
+    link: https://doi.org/10.1016/j.pbi.2024.102570
+  - title: Coarsening dynamics can explain meiotic crossover patterning in both the presence and absence of the synaptonemal complex
+    authors: Fozard JA, Morgan C, Howard M
+    journal: eLife
+    year: 2023
+    link: https://doi.org/10.7554/eLife.79408
+  - title: Diffusion-mediated HEI10 coarsening can explain meiotic crossover positioning in *Arabidopsis*
+    authors: Morgan C, Fozard J, Hartley M, Henderson I, Bomblies K, Howard M
+    journal: Nature Communications
+    year: 2021
+    link: https://doi.org/10.1038/s41467-021-24827-w
+
+links:
+  - label: All publications at JIC
+    url: https://jic.ac.uk/research-impact/publications/?author_id=morganch
+  - label: Chris Morgan's JIC profile
+    url: https://www.jic.ac.uk/people/chris-morgan/

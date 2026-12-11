@@ -1,0 +1,8 @@
+# Local Jekyll builds
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.DS_Store
+
+# Cloudflare wrangler cache
+.wrangler/

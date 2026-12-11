@@ -1,0 +1,13 @@
+# GitHub Pages builds the site with Jekyll: index.html takes its text from the files in _data/,
+# which lab members edit in the website editor at /admin (see README.md).
+title: Morgan Group · John Innes Centre
+
+# The same Markdown settings as GitHub Pages, so local builds match the live site
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - cms-auth/
