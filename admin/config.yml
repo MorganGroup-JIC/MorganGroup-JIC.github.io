@@ -7,7 +7,7 @@ backend:
   repo: MorganGroup-JIC/MorganGroup-JIC.github.io
   branch: main
   # The sign-in service in cms-auth/, running on Cloudflare. It only lets in members of MorganGroup-JIC.
-  base_url: https://morgan-group-website-login.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://morgan-group-website-login.morgangroup-jic.workers.dev
   # "Sign In with GitHub" only, so every sign-in goes through that membership check
   auth_methods: [oauth]
   commit_messages:
