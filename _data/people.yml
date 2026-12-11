@@ -2,4 +2,7 @@
 # Edit them in the website editor (https://morgangroup-jic.github.io/admin/). With nobody listed,
 # the People section and its menu link disappear. These six are placeholders: replace or remove them.
 
-[]
+- name: Thomas Young
+  role: PhD Student
+  photo: /media/Headshot_blur.jpeg
+  bio: Thomas Young is working to understand the impact of climate change associated heat stress on crossover dynamics.
