@@ -2,4 +2,7 @@
 # Edit them in the website editor (https://morgangroup-jic.github.io/admin/). With nobody listed,
 # the People section and its menu link disappear. These six are placeholders: replace or remove them.
 
-[]
+- name: Seamus Curran-French
+  role: Postdoctoral Researcher
+  photo: /media/4f20b664-4110-408f-aa01-899a4c4d2195.JPG
+  bio: Seamus investigates how HEI10 coarsening is regulated at the biochemical level, from the influence of post-translational modifications to the protein's activity at recombination sites. He uses a combination of approaches, including biochemical assays, electron microscopy, and modelling.
