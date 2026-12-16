@@ -159,7 +159,10 @@
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-top: 14px; padding-bottom: 14px; }
 
   @media (max-width: 680px) {
-    .hero { padding-top: 28px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    /* One column: as much space between the leader and the video as above the leader (22 + 20 px), */
+    /* and the video kept to phone size, centred, rather than stretching to the full width */
+    .hero { padding-top: 28px; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .hero-video { width: min(260px, 72%); margin: 0 auto; }
     .masthead .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 22px; padding-bottom: 28px; }
     .masthead h1 img { width: min(260px, 70vw); }
     .masthead .lede { font-size: 18.5px; }
@@ -172,7 +175,6 @@
     header#top.show-logo .jic { margin-left: 10px; padding-left: 10px; }
     .jic img { height: 24px; }
     header#top.show-logo nav a[href*="github.com"] { display: none; } /* make room for the small logo */
-    .hero-video { width: min(260px, 72%); margin: 0 auto; }
   }
 </style>
 </head>
