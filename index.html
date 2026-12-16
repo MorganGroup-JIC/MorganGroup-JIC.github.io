@@ -129,6 +129,7 @@
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
   }
   .people-track::-webkit-scrollbar { display: none; }
+  .people-track.fits { justify-content: center; } /* every card fits (set by the script): centre them */
   .people-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
   .person {
     scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -262,6 +263,8 @@
             [cards[i], cards[j]] = [cards[j], cards[i]];
           }
           track.append(...cards);
+          // Browsers try to keep the card they had snapped to in view, which would start the list part-way along
+          track.scrollLeft = 0;
         })();
       </script>
     </div>
@@ -349,6 +352,7 @@
     };
     const update = () => {
       const max = peopleTrack.scrollWidth - peopleTrack.clientWidth;
+      peopleTrack.classList.toggle("fits", max <= 1);
       nav.hidden = max <= 1;
       prev.disabled = peopleTrack.scrollLeft <= 1;
       next.disabled = peopleTrack.scrollLeft >= max - 1;
@@ -357,6 +361,7 @@
     next.addEventListener("click", () => peopleTrack.scrollBy({ left: step(), behavior: motion }));
     peopleTrack.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
     window.addEventListener("resize", update);
+    peopleTrack.scrollLeft = 0; // start at the first card
     update();
   }
 
