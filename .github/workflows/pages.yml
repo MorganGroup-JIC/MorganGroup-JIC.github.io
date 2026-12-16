@@ -1,0 +1,56 @@
+# Builds the website and publishes it to GitHub Pages whenever main changes, including every save
+# in the website editor. Before Jekyll runs, scripts/make_thumbnails.py makes small, sharp copies
+# of the photos the page shows in circles (see the script). Pull requests get the build only, as a check.
+#
+# Needs Settings > Pages > Build and deployment > Source set to "GitHub Actions".
+name: Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Make sharp copies of the photos
+        run: |
+          python -m pip install --quiet "pillow>=11,<13" "pyyaml>=6,<7"
+          python scripts/make_thumbnails.py
+
+      - name: Build with Jekyll, as GitHub Pages does
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -205,13 +205,16 @@
     <div>
       {{ home.intro | markdownify }}
       {%- assign photo = home.leader.photo | strip %}{% assign photo_link = home.leader.link | strip %}{% assign leader_text = home.leader.text | strip %}
+      {%- comment -%} Sharp copies of each photo at 1x/2x/3x, made by scripts/make_thumbnails.py when the site is built; without them, the original {%- endcomment -%}
+      {%- assign t = site.data.thumbs[photo] %}
+      {%- capture photo_img %}<img src="{% if t %}{{ t['1x'] }}{% else %}{{ photo | escape }}{% endif %}"{% if t %} srcset="{{ t['1x'] }} 1x, {{ t['2x'] }} 2x, {{ t['3x'] }} 3x"{% endif %} alt="" width="124" height="124">{% endcapture %}
       {%- if photo != '' or leader_text != '' %}
       <div class="pi">
         {%- if photo != '' %}
         {%- if photo_link != '' %}
-        <a class="pi-photo" href="{{ photo_link | escape }}" aria-hidden="true" tabindex="-1"><img src="{{ photo | escape }}" alt="" width="124" height="124"></a>
+        <a class="pi-photo" href="{{ photo_link | escape }}" aria-hidden="true" tabindex="-1">{{ photo_img }}</a>
         {%- else %}
-        <span class="pi-photo"><img src="{{ photo | escape }}" alt="" width="124" height="124"></span>
+        <span class="pi-photo">{{ photo_img }}</span>
         {%- endif %}
         {%- endif %}
         <p class="leader">{{ leader_text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
@@ -240,10 +243,11 @@
       <ul class="people-track" id="people-track" tabindex="0" aria-label="People in the group, in a random order">
         {%- for p in site.data.people %}
         {%- assign pname = p.name | strip %}{% if pname == '' %}{% continue %}{% endif %}
-        {%- assign prole = p.role | strip %}{% assign pphoto = p.photo | strip %}{% assign pbio = p.bio | strip %}{% assign plink = p.link | strip %}
+        {%- assign prole = p.role | strip %}{% assign pphoto = p.photo | strip %}{% assign pbio = p.bio | strip %}{% assign plink = p.link | strip %}{% assign pt = site.data.thumbs[pphoto] %}
         {%- assign words = pname | split: ' ' %}
+        {%- capture initials %}{{ words.first | slice: 0 | upcase }}{% if words.size > 1 %}{{ words.last | slice: 0 | upcase }}{% endif %}{% endcapture %}
         <li class="person">
-          {% if pphoto != '' %}<img class="person-photo" src="{{ pphoto | escape }}" alt="" width="96" height="96" loading="lazy">{% else %}<span class="person-photo initials" aria-hidden="true">{{ words.first | slice: 0 | upcase }}{% if words.size > 1 %}{{ words.last | slice: 0 | upcase }}{% endif %}</span>{% endif %}
+          {% if pphoto != '' %}<img class="person-photo" src="{% if pt %}{{ pt['1x'] }}{% else %}{{ pphoto | escape }}{% endif %}"{% if pt %} srcset="{{ pt['1x'] }} 1x, {{ pt['2x'] }} 2x, {{ pt['3x'] }} 3x"{% endif %} alt="" width="96" height="96" loading="lazy" data-initials="{{ initials }}">{% else %}<span class="person-photo initials" aria-hidden="true">{{ initials }}</span>{% endif %}
           <h3>{% if plink != '' %}<a href="{{ plink | escape }}">{{ pname | escape }}</a>{% else %}{{ pname | escape }}{% endif %}</h3>
           {%- if prole != '' %}
           <p class="person-role">{{ prole | escape }}</p>
@@ -364,6 +368,19 @@
     peopleTrack.scrollLeft = 0; // start at the first card
     update();
   }
+
+  // A photo that can't be shown (a missing or damaged file) falls back to the person's initials,
+  // and a leader photo that can't be shown is left out, rather than showing a broken-image icon.
+  const broken = (img, fix) => {
+    if (img.complete && img.currentSrc && img.naturalWidth === 0) fix(img);
+    else img.addEventListener("error", () => fix(img), { once: true });
+  };
+  document.querySelectorAll(".person img.person-photo").forEach(img => broken(img, () => {
+    const s = document.createElement("span");
+    s.className = "person-photo initials"; s.setAttribute("aria-hidden", "true"); s.textContent = img.dataset.initials || "";
+    img.replaceWith(s);
+  }));
+  document.querySelectorAll(".pi-photo img").forEach(img => broken(img, () => img.closest(".pi-photo").remove()));
 
   // Respect "reduce motion": show the still frame with controls instead of auto-playing.
   const tt = document.getElementById("turntable");
