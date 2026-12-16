@@ -11,3 +11,4 @@ kramdown:
 exclude:
   - README.md
   - cms-auth/
+  - scripts/

@@ -6,3 +6,7 @@ _site/
 
 # Cloudflare wrangler cache
 .wrangler/
+
+# Photo copies made by scripts/make_thumbnails.py at build time (not committed)
+thumbs/
+_data/thumbs.json

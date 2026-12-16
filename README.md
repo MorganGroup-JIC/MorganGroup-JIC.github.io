@@ -25,7 +25,8 @@ The layout, colours, logos and video are not in the editor; they are in `index.h
 
 ## How it works
 
-- **The page.** `index.html` is a template. GitHub Pages runs [Jekyll](https://jekyllrb.com/) on every change, filling it in from the files in `_data/` (`home.yml`, `people.yml`, `tools.yml`, `publications.yml`). You can also edit those files directly on GitHub.
+- **The page.** `index.html` is a template. On every change to `main`, the *Website* workflow (`.github/workflows/pages.yml`) runs [Jekyll](https://jekyllrb.com/), filling it in from the files in `_data/` (`home.yml`, `people.yml`, `tools.yml`, `publications.yml`). You can also edit those files directly on GitHub.
+- **Photos.** Before Jekyll runs, `scripts/make_thumbnails.py` makes small, square copies of the leader's and each person's photo at 1×, 2× and 3× the size they're shown at. It uses a high-quality filter, and the page lets each screen pick the size it needs. Without this, browsers shrink large uploads roughly, and they look grainy on ordinary (non-Retina) monitors. Photos of any size work, and the uploaded originals are never changed. The copies are made fresh on every build and aren't stored in the repository. A photo that's missing or damaged shows the person's initials instead.
 - **The editor.** `admin/` holds [Sveltia CMS](https://sveltiacms.app/), an open-source editor that runs in the browser. `admin/config.yml` lists the editable fields. It loads the latest Sveltia CMS from its CDN, as Sveltia recommends, so security fixes arrive without anyone updating it.
 - **Signing in.** A web page can't keep a secret, so signing in with GitHub goes through a small service of ours, in `cms-auth/`, which runs free on Cloudflare Workers. It turns away anyone who isn't a member of MorganGroup-JIC. It only hands the GitHub token to this website, and it checks membership again each time the token is renewed (every 8 hours).
 - **What a token can do.** Sign-in uses a GitHub App that belongs to the organisation and is installed on this repository only. An editor's token can change this website and nothing else on their GitHub account. GitHub also refuses saves from anyone without write access.
@@ -88,11 +89,13 @@ An organisation owner does this once. It takes about 15 minutes. You need [Node.
 
 ## Working on the site
 
-Preview locally with the same Jekyll version as GitHub Pages (3.10). macOS's built-in Ruby is too old, so use Homebrew's:
+Preview locally with the same Jekyll version as GitHub Pages (3.10). Run the photo script first if you want the sharp copies; without it the page uses the original photos. macOS's built-in Ruby is too old, so use Homebrew's:
 
 ```bash
 brew install ruby
 "$(brew --prefix)"/opt/ruby/bin/gem install jekyll:3.10.0 kramdown-parser-gfm
+python3 -m pip install pillow pyyaml
+python3 scripts/make_thumbnails.py
 jekyll build && python3 -m http.server -d _site 4000
 ```
 
@@ -103,6 +106,8 @@ Tests for the sign-in service, which fake GitHub's replies:
 ```bash
 node --test cms-auth/
 ```
+
+GitHub Pages must be set to build from GitHub Actions (**Settings > Pages > Build and deployment > Source: GitHub Actions**), so that the photo step runs. Every build is listed under the repository's **Actions** tab.
 
 After changing `cms-auth/worker.js`, redeploy it with `npx wrangler deploy` from `cms-auth/`.
 
